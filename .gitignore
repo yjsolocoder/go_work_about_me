@@ -1,0 +1,5 @@
+bin/
+dist/
+tests/test-root
+zq-sample-data
+zql/deps/
