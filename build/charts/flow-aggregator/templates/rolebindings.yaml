@@ -1,0 +1,48 @@
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  labels:
+    app: flow-aggregator
+  name: {{ include "flow-aggregator.fullname" . }}-exporter-role-binding
+  namespace: {{ .Release.Namespace }}
+subjects:
+- kind: ServiceAccount
+  name: antrea-agent
+  namespace: {{ .Values.antreaNamespace }}
+roleRef:
+  kind: Role
+  name: {{ include "flow-aggregator.fullname" . }}-exporter-role
+  apiGroup: rbac.authorization.k8s.io
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  labels:
+    app: flow-aggregator
+  name: {{ include "flow-aggregator.fullname" . }}-role-binding
+  namespace: {{ .Release.Namespace }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "flow-aggregator.fullname" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "flow-aggregator.fullname" . }}-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# For auth delegation to apiserver
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  labels:
+    app: flow-aggregator
+  name: {{ include "flow-aggregator.fullname" . }}-extension-apiserver-authentication-reader-role-binding
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "flow-aggregator.fullname" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: extension-apiserver-authentication-reader
+  apiGroup: rbac.authorization.k8s.io
