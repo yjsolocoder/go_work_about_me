@@ -1,0 +1,12 @@
+zed: '*'
+
+input: |
+  {null:null}
+  {null:null}
+
+output-flags: -f csv
+
+output: |+
+  null
+
+

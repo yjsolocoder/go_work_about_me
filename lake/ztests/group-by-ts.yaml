@@ -1,0 +1,55 @@
+script: |
+  export ZED_LAKE=test
+  zed init -q
+  # group-by-ts.zson contains records over two days, mapping to two partitions, and
+  # the small target size here causes each partition to have several segments.
+  zed create -q -S 256B logs
+  # causes parition to have several chunk files.
+  zed load -q -use logs group-by-ts.zson
+  echo ===
+  zed query -z 'from logs | head 1'
+  echo ===
+  zed query -z 'from logs | tail 1'
+  echo ===
+  zed query -z 'from logs | avg:=avg(g)'
+  echo ===
+  zed query -z 'from logs | count:=count() by g | sort g'
+  echo ===
+  zed query -z 'from logs | count:=count() by every(3600s), g | sort ts, g'
+
+inputs:
+  - name: group-by-ts.zson
+    source: ../testdata/group-by-ts.zson
+
+outputs:
+  - name: stdout
+    data: |
+      ===
+      {ts:1970-01-02T02:39:00Z,g:"g1",v:1599}
+      ===
+      {ts:1970-01-01T00:00:00Z,g:"g2",v:0}
+      ===
+      {avg:null(float64)}
+      ===
+      {g:"g0",count:115(uint64)}
+      {g:"g1",count:107(uint64)}
+      {g:"g2",count:98(uint64)}
+      ===
+      {ts:1970-01-01T00:00:00Z,g:"g0",count:21(uint64)}
+      {ts:1970-01-01T00:00:00Z,g:"g1",count:22(uint64)}
+      {ts:1970-01-01T00:00:00Z,g:"g2",count:17(uint64)}
+      {ts:1970-01-01T01:00:00Z,g:"g0",count:19(uint64)}
+      {ts:1970-01-01T01:00:00Z,g:"g1",count:21(uint64)}
+      {ts:1970-01-01T01:00:00Z,g:"g2",count:20(uint64)}
+      {ts:1970-01-01T02:00:00Z,g:"g0",count:12(uint64)}
+      {ts:1970-01-01T02:00:00Z,g:"g1",count:14(uint64)}
+      {ts:1970-01-01T02:00:00Z,g:"g2",count:14(uint64)}
+      {ts:1970-01-02T00:00:00Z,g:"g0",count:28(uint64)}
+      {ts:1970-01-02T00:00:00Z,g:"g1",count:16(uint64)}
+      {ts:1970-01-02T00:00:00Z,g:"g2",count:16(uint64)}
+      {ts:1970-01-02T01:00:00Z,g:"g0",count:20(uint64)}
+      {ts:1970-01-02T01:00:00Z,g:"g1",count:20(uint64)}
+      {ts:1970-01-02T01:00:00Z,g:"g2",count:20(uint64)}
+      {ts:1970-01-02T02:00:00Z,g:"g0",count:15(uint64)}
+      {ts:1970-01-02T02:00:00Z,g:"g1",count:14(uint64)}
+      {ts:1970-01-02T02:00:00Z,g:"g2",count:11(uint64)}

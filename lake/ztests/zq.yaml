@@ -1,0 +1,15 @@
+script: |
+  export ZED_LAKE=test
+  zed init -q
+  zed create -q logs
+  zed load -q -use logs babble.zson
+  zed query "from logs | count()" | zq -z -
+
+inputs:
+  - name: babble.zson
+    source: ../../testdata/babble.zson
+
+outputs:
+  - name: stdout
+    data: |
+      1000(uint64)

@@ -1,0 +1,11 @@
+script: zq - | zq -z -
+
+inputs:
+  - name: stdin
+    data: &stdin |
+      {a:["asdfasdf",null,100]}
+      {a:null([(int64,string)])}
+
+outputs:
+  - name: stdout
+    data: *stdin

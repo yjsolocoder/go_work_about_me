@@ -1,0 +1,14 @@
+script: |
+  ! zq -z 'join on a=b' A.zson
+
+inputs:
+  - name: A.zson
+    data: |
+      {a:1(int32)}
+      {a:2(int32)}
+      {a:3(int32)}
+
+outputs:
+  - name: stderr
+    data: |
+      join requires two upstream parallel query paths

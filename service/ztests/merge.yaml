@@ -1,0 +1,28 @@
+script: |
+  source service.sh
+  zed create -q POOL
+  zed load -q -use POOL a.zson
+  zed branch -q -use POOL child
+  zed load -q -use POOL@child b.zson
+  zed query -z "from POOL | sort this"
+  echo ===
+  zed merge -q -use POOL@child main
+  zed query -z "from POOL | sort this"
+
+inputs:
+  - name: a.zson
+    data: |
+      {a:1}
+  - name: b.zson
+    data: |
+      {b:1}
+  - name: service.sh
+    source: service.sh
+
+outputs:
+  - name: stdout
+    data: |
+      {a:1}
+      ===
+      {a:1}
+      {b:1}

@@ -1,0 +1,16 @@
+script: |
+  ! zq -z -I badshaper.zed -
+
+inputs:
+  - name: stdin
+    data: |
+      {"_path": "bar", "testfield": null}
+  - name: badshaper.zed
+    data: |
+      type foo={_path:string,testfield:"null"}
+      yield shape(foo)
+
+outputs:
+  - name: stderr
+    data: |
+      no such type name: "null"

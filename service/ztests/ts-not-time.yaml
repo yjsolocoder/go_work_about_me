@@ -1,0 +1,15 @@
+script: |
+  source service.sh
+  zed create -q test
+  zed load -q -use test -
+  zed query -z 'from test'
+
+inputs:
+  - name: service.sh
+  - name: stdin
+    data: &stdin |
+      {ts:"A field named ts usually has type time, but this one does not."}
+
+outputs:
+  - name: stdout
+    data: *stdin

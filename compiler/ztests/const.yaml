@@ -1,0 +1,9 @@
+zed: const t = <{a:string}> put x := t
+
+input: |
+  {a:1}
+  {a:2}
+
+output: |
+  {a:1,x:<{a:string}>}
+  {a:2,x:<{a:string}>}

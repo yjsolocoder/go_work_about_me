@@ -1,0 +1,11 @@
+zed: cut a, b
+
+input: |
+  {}
+  {a:{}}
+  {a:{},b:{}}
+
+output: |
+  {a:error("missing"),b:error("missing")}
+  {a:{},b:error("missing")}
+  {a:{},b:{}}

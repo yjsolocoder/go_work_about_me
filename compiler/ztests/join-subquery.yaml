@@ -1,0 +1,25 @@
+script: |
+  zc -C 'file a | join (file b) on c'
+  echo ===
+  zc -C -s 'file a | join (file b) on c'
+
+outputs:
+  - name: stdout
+    data: |
+        from (
+          file a
+        )
+        | join (
+          from (
+            file b
+          )
+        ) on c=c
+        ===
+        file a
+        | fork (
+          =>
+            pass
+          =>
+            file b
+        )
+        | join on c=c

@@ -1,0 +1,16 @@
+script: |
+  export ZED_LAKE=test
+  zed init -q
+  zed create -q logs
+  ! zed load -q -use logs missingfield.zson
+
+inputs:
+  - name: missingfield.zson
+    data: |
+      {a:"a",b:"b"} (=foo)
+      {a:"a"} (foo)
+
+outputs:
+  - name: stderr
+    regexp: |
+      .*record decorator fields \(2\) mismatched with value fields \(1\)

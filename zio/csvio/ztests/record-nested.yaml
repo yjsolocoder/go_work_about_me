@@ -1,0 +1,10 @@
+zed: '*'
+
+input: |
+  {a:"hello",b:{c:"world",d:"goodbye"}}
+
+output-flags: -f csv
+
+output: |
+  a,b.c,b.d
+  hello,world,goodbye

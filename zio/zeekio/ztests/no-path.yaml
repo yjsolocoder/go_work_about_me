@@ -1,0 +1,17 @@
+zed: '*'
+
+input: |
+  #fields foo
+  #types string
+  😁
+  #fields foo
+  #path magic
+  😁
+  #fields foo
+  #path -
+  😁
+
+output: |
+  {foo:"😁"}
+  {_path:"magic",foo:"😁"}
+  {foo:"😁"}

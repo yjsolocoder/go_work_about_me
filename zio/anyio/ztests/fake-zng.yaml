@@ -1,0 +1,12 @@
+script: |
+  ! zq -i zng -z -
+
+inputs:
+  - name: stdin
+    data: !!binary |
+      BQAAAQF4CRQAHhACAv8=
+
+outputs:
+  - name: stderr
+    data: |
+      stdio:stdin: malformed zng record

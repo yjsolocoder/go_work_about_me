@@ -1,0 +1,13 @@
+# Do a round-trip into serialized ZNG to make sure named types are encoded properly.
+
+script: zq - | zq -z -
+
+inputs:
+  - name: stdin
+    data: &stdin |
+      ["hello"(=bar),"world"(bar)]
+      {a:["hello"(=bar),"world"(bar)]}
+
+outputs:
+  - name: stdout
+    data: *stdin

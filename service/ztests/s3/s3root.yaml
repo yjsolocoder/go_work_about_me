@@ -1,0 +1,29 @@
+skip: "issue #2651"
+
+script: |
+  source services.sh s3://bucket/zedlake
+  zed new -S 20KiB test
+  zed use -q test
+  zed post babble.zson >/dev/null
+  echo ===
+  zed info | egrep -v 'id'
+  echo ===
+  zed get -z 's=="harefoot-raucous"'
+
+inputs:
+  - name: babble.zson
+    source: ../../../testdata/babble.zson
+  - name: services.sh
+    source: ../services.sh
+
+outputs:
+  - name: stdout
+    data: |
+      test: pool created
+      ===
+      test
+        name: test
+        span: 2020-04-21T22:40:30Z+2h43m9.993714061s
+        size: 34.30KB
+      ===
+      {ts:2020-04-21T22:41:21.0613914Z,s:"harefoot-raucous",v:137}

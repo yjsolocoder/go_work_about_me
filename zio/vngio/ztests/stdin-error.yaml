@@ -1,0 +1,14 @@
+script: |
+  zq -f vng -o t.vng in.zson
+  ! cat t.vng | zq -i vng -
+
+inputs:
+  - name: in.zson
+    data: |
+      ["hello"(=bar),"world"(bar)]
+      {a:["hello"(=bar),"world"(bar)]}
+
+outputs:
+  - name: stderr
+    data: |
+      stdio:stdin: VNG must be used with a seekable input

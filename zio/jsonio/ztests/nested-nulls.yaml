@@ -1,0 +1,9 @@
+zed: '*'
+
+input: |
+  {san:{dns:["google.com"],uri:null([string]),email:null(|[string]|),ip:null([ip])}}
+
+output-flags: -f json
+
+output: |
+  {"san":{"dns":["google.com"],"uri":null,"email":null,"ip":null}}

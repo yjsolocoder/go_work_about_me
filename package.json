@@ -1,0 +1,23 @@
+{
+  "name": "zed",
+  "version": "0.33.0-dev",
+  "scripts": {
+    "prepack": "make build"
+  },
+  "files": [
+    "dist/**",
+    "**/*.js"
+  ],
+  "publishConfig": {
+    "executableFiles": [
+      "./dist/zq",
+      "./dist/zq.exe",
+      "./dist/zed",
+      "./dist/zed.exe"
+    ]
+  },
+  "directories": {
+    "bin": "dist"
+  },
+  "packageManager": "yarn@3.1.1"
+}

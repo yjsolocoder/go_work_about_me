@@ -1,0 +1,17 @@
+script: |
+  zq -z "count()" in.zson
+
+inputs:
+  - name: in.zson
+    data: | # |- means no newline at end
+      {
+          c: 23 (int32)
+      }
+      {
+          c: 42 (int32)
+      }
+
+outputs:
+  - name: stdout
+    data: |
+      2(uint64)

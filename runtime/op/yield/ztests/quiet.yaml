@@ -1,0 +1,10 @@
+zed: yield quiet(a)
+
+input: |
+  {a:1}
+  {b:1}
+  {a:[3,2,1,0]}
+
+output: |
+  1
+  [3,2,1,0]

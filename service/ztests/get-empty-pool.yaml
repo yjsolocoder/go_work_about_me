@@ -1,0 +1,11 @@
+script: |
+  source service.sh
+  zed create -q test
+  zed query -z 'from test'
+
+inputs:
+  - name: service.sh
+
+outputs:
+  - name: stderr
+    data: ""

@@ -1,0 +1,17 @@
+script: |
+  source service.sh
+  zed create -q test
+  zed load -q -use test -
+  zed query -f csv 'from test'
+
+inputs:
+  - name: service.sh
+  - name: stdin
+    data: |
+      {a:"hello",b:{c:"world",d:"goodbye"}}
+
+outputs:
+  - name: stdout
+    data: |
+      a,b.c,b.d
+      hello,world,goodbye

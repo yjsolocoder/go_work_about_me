@@ -1,0 +1,41 @@
+script: |
+  zc -C 'switch ( case grep("a") => head case grep("c") => tail )'
+  echo ===
+  zc -C -s 'switch ( case grep("a") => head case grep("c") => tail )'
+  echo ===
+  zc -C 'switch ( case grep("a") => head default => tail )'
+  echo ===
+  zc -C -s 'switch ( case grep("a") => head default => tail )'
+
+outputs:
+  - name: stdout
+    data: |
+      switch (
+        case grep("a") =>
+          head 1
+        case grep("c") =>
+          tail 1
+      )
+      ===
+      reader
+      | switch (
+          case search("a") =>
+            head 1
+          case search("c") =>
+            tail 1
+        )
+      ===
+      switch (
+        case grep("a") =>
+          head 1
+        default =>
+          tail 1
+      )
+      ===
+      reader
+      | switch (
+          case search("a") =>
+            head 1
+          case true =>
+            tail 1
+        )

@@ -1,0 +1,24 @@
+skip: "issue #2651"
+
+script: |
+  source services.sh s3://bucket/zedlake
+  zed -host $LAKE_HOST new p1
+  zed -host $LAKE_HOST new p2
+  zed -host $LAKE_HOST new p3
+  echo ===
+  zed -host $LAKE_HOST ls
+
+inputs:
+  - name: services.sh
+    source: ../services.sh
+
+outputs:
+  - name: stdout
+    data: |
+      p1: pool created
+      p2: pool created
+      p3: pool created
+      ===
+      p1
+      p2
+      p3

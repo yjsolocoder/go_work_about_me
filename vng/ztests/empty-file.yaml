@@ -1,0 +1,7 @@
+script: |
+  ! zq -i vng /dev/null
+
+outputs:
+  - name: stderr
+    regexp: |
+      .*: trailer not found

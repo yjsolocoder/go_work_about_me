@@ -1,0 +1,13 @@
+zed: '*'
+
+input-flags: -i json
+
+input: |
+  {}
+  {"ja3s":{}}
+
+output-flags: -f json
+
+output: |
+  {}
+  {"ja3s":{}}

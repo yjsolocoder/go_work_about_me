@@ -1,0 +1,15 @@
+script: |
+  export ZED_LAKE=test
+  zed init -q
+  zed create -q logs
+  zed drop -f -q logs
+  ! zed log -use logs
+
+inputs:
+  - name: babble.zson
+    source: ../../testdata/babble.zson
+
+outputs:
+  - name: stderr
+    data: |
+      logs: pool not found

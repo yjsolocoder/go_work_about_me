@@ -1,0 +1,13 @@
+script: |
+  zq -f vng -o out.vng -
+  zq -z out.vng
+
+inputs:
+  - name: stdin
+    data: &input |
+      {a:"hello",b:1(int32)}
+      {a:"world",b:2(int32)}
+
+outputs:
+  - name: stdout
+    data: *input

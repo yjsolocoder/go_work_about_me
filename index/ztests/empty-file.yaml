@@ -1,0 +1,8 @@
+script: |
+  echo -n "" > empty.zng
+  ! zed dev indexfile lookup -k none empty.zng
+
+outputs:
+  - name: stderr
+    regexp: |
+      .*: trailer not found

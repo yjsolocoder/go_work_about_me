@@ -1,0 +1,12 @@
+script: |
+  ! zq -i zson -
+
+inputs:
+  - name: stdin
+    data: |
+      {e:%bang (enum(foo,bar,baz))}
+
+outputs:
+  - name: stderr
+    data: |
+      stdio:stdin: symbol "bang" not a member of type "enum(foo,bar,baz)"

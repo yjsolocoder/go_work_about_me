@@ -1,0 +1,18 @@
+script: |
+  source minio.sh
+  export ZED_LAKE=s3://bucket/lake_test
+  zed init -q
+  zed create -q logs
+  zed load -q -use logs babble.zson
+  zed query -z "from logs | count()"
+
+inputs:
+  - name: babble.zson
+    source: ../../../testdata/babble.zson
+  - name: minio.sh
+    source: ../../../testdata/minio.sh
+
+outputs:
+  - name: stdout
+    data: |
+      1000(uint64)

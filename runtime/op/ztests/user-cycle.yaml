@@ -1,0 +1,9 @@
+zed: |
+  op callA(): (callB())
+  op callB(): (callC())
+  op callC(): (callA())
+  callA()
+
+input: '{x:1}'
+
+errorRE: "operator cycle found: callA -> callB -> callC -> callA"

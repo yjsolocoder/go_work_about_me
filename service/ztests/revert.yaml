@@ -1,0 +1,31 @@
+script: |
+  source service.sh
+  zed create -q test
+  a=$(zed load -use test a.zson | head -1 | awk '{print $1}')
+  b=$(zed load -use test b.zson | head -1 | awk '{print $1}')
+  zed query -z "from test | sort this"
+  zed revert -q -use test $a
+  echo ===
+  zed query -z "from test | sort this"
+  zed revert -q -use test $b
+  echo ===
+  zed query -z "from test | sort this"
+
+inputs:
+  - name: a.zson
+    data: |
+      {a:1}
+  - name: b.zson
+    data: |
+      {b:1}
+  - name: service.sh
+    source: service.sh
+
+outputs:
+  - name: stdout
+    data: |
+      {a:1}
+      {b:1}
+      ===
+      {b:1}
+      ===

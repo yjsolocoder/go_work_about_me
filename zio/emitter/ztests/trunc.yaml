@@ -1,0 +1,18 @@
+script: |
+  zq -z -o out.zson long.zson
+  zq -z -o out.zson short.zson
+  zq -z out.zson
+
+inputs:
+  - name: short.zson
+    data: |
+      {a:"hello"}
+  - name: long.zson
+    data: |
+      {a:"hello"}
+      {a:"there"}
+
+outputs:
+  - name: stdout
+    data: |
+      {a:"hello"}

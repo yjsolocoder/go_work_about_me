@@ -1,0 +1,11 @@
+script: |
+  ! zq -z -
+
+inputs:
+  - name: stdin
+    data: |
+      This is not a detectable format.
+
+outputs:
+  - name: stderr
+    regexp: 'csv:(.|\s)+json:(.|\s)+parquet:(.|\s)+vng:'

@@ -1,0 +1,23 @@
+skip: "issue #2651"
+
+script: |
+  source services.sh s3://bucket/zedlake
+  zed new -lake $ZED_LAKE test
+  echo ===
+  zed drop -lake $ZED_LAKE -p test
+  echo ===
+  zed ls -lake $ZED_LAKE
+  echo ===
+
+inputs:
+  - name: services.sh
+    source: ../services.sh
+
+outputs:
+  - name: stdout
+    data: |
+      test: pool created
+      ===
+      test: pool dropped
+      ===
+      ===

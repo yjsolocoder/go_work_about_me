@@ -1,0 +1,26 @@
+script: |
+  LAKE_EXTRA_FLAGS="-auth.enabled=true -auth.audience=a -auth.clientid=testuser -auth.domain=https://testdomain -auth.jwkspath=auth-public-jwks.json" source service.sh
+  zed auth store -configdir user1 -access \
+    $(gentoken -audience a -domain https://testdomain -privatekeyfile auth-private-key -keyid testkey -tenantid tenant1 -userid user1)
+  zed auth verify -configdir user1 
+  zed create -configdir user1 -q test0
+  # Unauthenticated user should not be able to create a pool.
+  ! zed create -q test1
+
+inputs:
+  - name: service.sh
+  - name: auth-public-jwks.json
+    source: ../testdata/auth-public-jwks.json
+  - name: auth-private-key
+    source: ../testdata/auth-private-key
+
+outputs:
+  - name: stderr
+    data: |
+      status code 401: no token present in request
+  - name: stdout
+    data: |
+      {
+      	"tenant_id": "tenant1",
+      	"user_id": "user1"
+      }

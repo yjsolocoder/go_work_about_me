@@ -1,0 +1,9 @@
+zed: '*'
+
+input: |
+  {dns:["google.com"],uri:[]([string]),email:|[]|(|[string]|),ip:null([ip])}
+
+output-flags: -f json
+
+output: |
+  {"dns":["google.com"],"uri":[],"email":[],"ip":null}

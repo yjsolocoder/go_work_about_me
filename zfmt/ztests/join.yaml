@@ -1,0 +1,22 @@
+script: |
+  zc -C "join (file test.zson) on x=x p:=a"
+  echo ===
+  zc -C -s "join (file test.zson) on x=x p:=a"
+
+outputs:
+  - name: stdout
+    data: |
+      join (
+        from (
+          file test.zson
+        )
+      ) on x=x p:=a
+      ===
+      reader
+      | fork (
+        =>
+          pass
+        =>
+          file test.zson
+      )
+      | join on x=x p:=a

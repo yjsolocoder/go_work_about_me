@@ -1,0 +1,13 @@
+script: |
+  zq -f vng -o out.vng -
+  zq -z out.vng
+
+inputs:
+  - name: stdin
+    data: &stdin |
+      {a:{aa:0}}
+      {a:{aa:0},b:[{bb:0}]}
+
+outputs:
+  - name: stdout
+    data: *stdin

@@ -1,0 +1,26 @@
+zed: '*'
+
+input: |
+  #separator \x09
+  #set_separator	,
+  #empty_field	(empty)
+  #unset_field	-
+  #fields	f
+  #types	set[string]
+  -
+  (empty)
+
+  dup,dup
+  ,
+  a,z
+  z,a
+  -,z,a,,dup,dup
+
+output: |
+  {f:null(|[string]|)}
+  {f:|[]|(|[string]|)}
+  {f:|["dup"]|}
+  {f:|[""]|}
+  {f:|["a","z"]|}
+  {f:|["a","z"]|}
+  {f:|[null(string),"","a","z","dup"]|}
