@@ -1,0 +1,16 @@
+bin
+.mockgen
+.cache
+.golangci-bin
+.coverage/
+
+.DS_Store
+
+# VIM
+.*.swp
+
+# Emacs
+*~
+
+.idea/
+.vscode/
